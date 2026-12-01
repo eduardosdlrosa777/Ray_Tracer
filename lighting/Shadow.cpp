@@ -2,7 +2,7 @@
 #include "Hittable.h"
 
 bool shadow(
-    const Ray &rayoHaciaLuz,
+    const Rayo &rayoHaciaLuz,
     double distanciaLuz,
     const std::vector<std::unique_ptr<Hittable>> &objetos)
 {
