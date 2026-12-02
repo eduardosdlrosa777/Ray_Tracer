@@ -41,7 +41,7 @@ a la de la "interfaz" del Vector.
     Método que devuelve las coordenadas en el eje X del vector
     @return double coordenadas X
     */
-    double Vector::mostrarEjeX() const{
+    double Vector::muestraX() const{
         return x;
     }
 
@@ -49,7 +49,7 @@ a la de la "interfaz" del Vector.
     Método que devuelve las coordenadas en el eje Y del vector
     @return double coordenadas Y
     */
-    double Vector::mostrarEjeY() const{
+    double Vector::muestraY() const{
         return y;
     }
 
@@ -57,7 +57,7 @@ a la de la "interfaz" del Vector.
     Método que devuelve las coordenadas en el eje Z del vector
     @return double coordenadas Z
     */
-    double Vector::mostrarEjeZ() const{
+    double Vector::muestraZ() const{
         return z;
     }
 
