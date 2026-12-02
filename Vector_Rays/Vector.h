@@ -20,9 +20,9 @@ class Vector{
         Vector(double x, double y, double z);
 
         //Métodos
-        double mostrarEjeX() const;
-        double mostrarEjeY() const;
-        double mostrarEjeZ() const;
+        double muestraX() const;
+        double muestraY() const;
+        double muestraZ() const;
 
         void cambiaEjeX(double nuevaX);
         void cambiaEjeY(double nuevaY);
