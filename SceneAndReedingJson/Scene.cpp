@@ -21,7 +21,7 @@ namespace scn {
     double Scene::getLightAmb() const{
         return this->lightAmb;
     }
-    const std::vector<Lighting>& Scene::getLuces() const{
+    const std::vector<Luz>& Scene::getLuces() const{
         return this->luces;
     }
     const std::vector<std::unique_ptr<Hittable>>& Scene::getFiguras() const{
@@ -36,7 +36,7 @@ namespace scn {
     void Scene::setLightAmb(double lightAmb){
         this->lightAmb = lightAmb;
     }
-    void Scene::agregarLuz(const Lighting& luz){
+    void Scene::agregarLuz(const Luz& luz){
         luces.push_back(luz);
     }
     void Scene::agregarFigura(std::unique_ptr<Hittable> figura){
