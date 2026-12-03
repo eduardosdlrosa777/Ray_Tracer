@@ -4,7 +4,7 @@
 #include "ImageConfig.hpp"
 #include "CameraConfig.hpp"
 #include "Color.h"
-#include "Lighting.h"
+#include "Luz.h"
 #include "Hittable.h"
 
 
@@ -17,7 +17,7 @@ namespace scn {
         CameraConfig camara;
         Color fondo; //representada con color de fase 4
         double lightAmb;
-        std::vector<Lighting> luces;
+        std::vector<Luz> luces;
         std::vector<std::unique_ptr<Hittable>> figuras; //falta nombre de maik
         public:
 
@@ -32,7 +32,7 @@ namespace scn {
         const CameraConfig& getCamara() const;
         const Color& getFondo() const;
         double getLightAmb() const;
-        const std::vector<Lighting>& getLuces() const;
+        const std::vector<Luz>& getLuces() const;
         const std::vector<std::unique_ptr<Hittable>>& getFiguras() const;
         // Setters
         void setCamara(const CameraConfig& camara);
@@ -40,7 +40,7 @@ namespace scn {
         void setLightAmb(double lightAmb);
 
         // Metodos
-        void agregarLuz(const Lighting& luz);
+        void agregarLuz(const Luz& luz);
         void agregarFigura(std::unique_ptr<Hittable> figura);
     };
 
