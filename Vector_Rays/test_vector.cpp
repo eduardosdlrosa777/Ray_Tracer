@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "Vector.h"
 #include <cmath>
+#include <stdexcept>
 
 /*
 Archivo que se encarga de realizar las pruebas de cada método del
@@ -57,7 +58,6 @@ TEST(VectorTest, Norma){
     EXPECT_DOUBLE_EQ(res, 5.0);
 }
 
-
 /* 
 NOTA: 1e-9 es decir:0.000000001 (una milmillonésima).
 EXPECT_NEAR define un margen de toleraciona del resultado de números
@@ -66,14 +66,10 @@ pasen la prueba
 EXPECT_DOUBLE_EQ solo considera hasta los últimos 4 bits
 */
 
-
 //Normalización
 TEST(VectorTest, Normalizacion){
     Vector vPorDefecto;
-    Vector vCompr = vPorDefecto.normalizacion();
-    EXPECT_DOUBLE_EQ(vCompr.muestraX(), 0.0);
-    EXPECT_DOUBLE_EQ(vCompr.muestraY(), 0.0);
-    EXPECT_DOUBLE_EQ(vCompr.muestraZ(), 0.0);
+    EXPECT_THROW(vPorDefecto.normalizacion(), std::invalid_argument);
 
     Vector v(3.0, 4.0, 0.0);
     Vector vNormalizado = v.normalizacion();

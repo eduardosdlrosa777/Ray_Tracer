@@ -1,5 +1,5 @@
 #include "Shadow.h"
-#include "Hittable.h"
+#include "../geometry/Hittable.h"
 
 bool shadow(
     const Rayo &rayoHaciaLuz,

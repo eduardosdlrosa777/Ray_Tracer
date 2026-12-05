@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Vector.h"
 #include <cmath>
+#include <stdexcept>
 
 using namespace std;
 
@@ -90,8 +91,7 @@ a la de la "interfaz" del Vector.
     @return double resultado de la norma
     */
     double Vector::norma() const{
-        double suma = (x*x) + (y*y) + (z*z);
-        return sqrt(suma);
+        return sqrt((x*x) + (y*y) + (z*z));
     }
 
     /* NOTA: Se utiliza const al final del método para asegurarle al compilador de C
@@ -103,7 +103,9 @@ a la de la "interfaz" del Vector.
     */
      Vector Vector::normalizacion() const{
         double n = norma();
-        if(n == 0) return Vector(0,0,0);
+        if(n == 0) {
+            throw std::invalid_argument("No se puede normalizar el vector cero (0,0,0).");
+        } 
 
         return Vector(x/n, y/n, z/n);
     }

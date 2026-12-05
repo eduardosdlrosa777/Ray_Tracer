@@ -1,7 +1,8 @@
+#include <cmath>
 #include "Plane.h"
 
 Plane :: Plane(const Vector& punto, const Vector& normal, const Color& color)
-    : punto(punto), normal(normal), color(color)
+    : punto(punto), normal(normal.normalizacion()), color(color)
 {}
 
 bool Plane :: hit(const Rayo& ray, double t_min, double t_max, HitRecord& rec) const{
@@ -11,7 +12,7 @@ bool Plane :: hit(const Rayo& ray, double t_min, double t_max, HitRecord& rec) c
     double numerador = vec1.productoPunto(normal);
     //Calculamos el denominador
     double denominador = ray.muestraDireccion().productoPunto(normal);
-    if(denominador == 0) {
+    if(std::fabs(denominador) < 1e-8) {
         return false;
     }
     //Calculamos "t"

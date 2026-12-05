@@ -1,0 +1,12 @@
+# Ejecutables y compilados
+*.exe
+*.o
+*.obj
+*.out
+
+# Imágenes generadas
+*.ppm
+
+# Carpetas de compilación y editor
+build/
+.vscode/

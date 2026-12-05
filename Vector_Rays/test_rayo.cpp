@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "Vector.h"
 #include <cmath>
+#include <stdexcept>
 #include "Rayo.h"
 
 /*
@@ -73,11 +74,7 @@ TEST(RayoTest, Setters){
     EXPECT_NEAR(d2.muestraZ(), 0.8, 1e-9);
 
     //Con el nulo
-    r.cambiaDireccion(Vector());
-    Vector d0 = r.muestraDireccion();
-    EXPECT_DOUBLE_EQ(d0.muestraX(), 0.0);
-    EXPECT_DOUBLE_EQ(d0.muestraY(), 0.0);
-    EXPECT_DOUBLE_EQ(d0.muestraZ(), 0.0);
+    EXPECT_THROW(r.cambiaDireccion(Vector()), std::invalid_argument);
 }
 
 //Fórmula P(t) = Origen + t*DirecciónNormalizada

@@ -3,9 +3,9 @@
 #include <memory>
 #include "ImageConfig.hpp"
 #include "CameraConfig.hpp"
-#include "Color.h"
-#include "Luz.h"
-#include "Hittable.h"
+#include "../lighting/Color.h"
+#include "../lighting/Luz.h"
+#include "../geometry/Hittable.h"
 
 
 

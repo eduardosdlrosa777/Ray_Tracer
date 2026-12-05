@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Hittable.h"
-#include "Color.h"
+#include "../lighting/Color.h"
 
 class Sphere : public Hittable {
     private:

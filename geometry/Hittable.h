@@ -1,6 +1,7 @@
 #pragma once
+
 #include "HitRecord.h"
-#include "Rayo.h"
+#include "../Vector_Rays/Rayo.h"
 
 class Hittable{
     public:

@@ -1,11 +1,12 @@
 #include "Lighting.h"
 
-#include "HitRecord.h"
-#include "Hittable.h"
+#include "Lighting.h"
 #include "Luz.h"
-#include "Rayo.h"
 #include "Shadow.h"
-#include "scene.hpp"
+#include "../geometry/HitRecord.h"
+#include "../geometry/Hittable.h"
+#include "../Vector_Rays/Rayo.h"
+#include "../SceneAndReedingJson/Scene.hpp"
 
 Color ComputeLighting(const HitRecord &impacto, const scn::Scene &escena)
 {
