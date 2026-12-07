@@ -5,10 +5,10 @@
 #include <string>
 #include <vector>
 
-#include "SceneAndReedingJson/Scene.hpp"
-#include "SceneAndReedingJson/SceneLoader.hpp"
-#include "Camera/Renderer.h"
-#include "Camera/ImageWriter.h"
+#include "src/SceneAndReedingJson/Scene.hpp"
+#include "src/SceneAndReedingJson/SceneLoader.hpp"
+#include "src/Camera/Renderer.h"
+#include "src/Camera/ImageWriter.h"
 
 int main(int argc, char* argv[]) {
     std::string rutaEscena = "escena.json";
