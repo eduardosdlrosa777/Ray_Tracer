@@ -1,88 +1,91 @@
-
 #include "Renderer.h"
+#include "../geometry/HitRecord.h"
+#include "../geometry/Hittable.h"
+#include "../lighting/Lighting.h"
 
-#include "Hittable.h"
-#include "HitRecord.h"
-#include "Lighting.h"
-
+#include <algorithm>
 #include <limits>
 #include <stdexcept>
+#include <thread>
 
-/**
- * Construye el renderizador utilizando la escena recibida.
- */
 Renderer::Renderer(const scn::Scene& escena)
     : escena(escena),
       camara(escena.getCamara(), escena.getImagen()) {}
 
-
-/**
- * Calcula el color correspondiente a un rayo.
- */
 Color Renderer::calcularColor(const Rayo& rayo) const {
+    HitRecord impactoMasCercano;
+    bool huboImpacto = false;
+    double distanciaMasCercana = std::numeric_limits<double>::infinity();
 
-    /* Distancia mínima para considerar una intersección. */
-    constexpr double tMin = 1e-6;
+    constexpr double tMin = 1e-4;
 
-    /* Inicialmente no tenemos ninguna intersección. */
-    double masCercano = std::numeric_limits<double>::infinity();
-
-    HitRecord impacto;
-    HitRecord temporal;
-
-    bool encontrado = false;
-
-    /* Recorremos todas las figuras de la escena. */
     for (const auto& figura : escena.getFiguras()) {
-
-        if (figura->hit(rayo, tMin, masCercano, temporal)) {
-
-            encontrado = true;
-
-            /* Guardamos la intersección más cercana. */
-            masCercano = temporal.t;
-            impacto = temporal;
+        HitRecord impactoTemporal;
+        if (figura->hit(rayo, tMin, distanciaMasCercana, impactoTemporal)) {
+            huboImpacto = true;
+            distanciaMasCercana = impactoTemporal.t;
+            impactoMasCercano = impactoTemporal;
         }
     }
 
-    /* Si no encontramos ningún objeto, devolvemos el fondo. */
-    if (!encontrado) {
-        return escena.getFondo();
+    if (huboImpacto) {
+        return ComputeLighting(impactoMasCercano, escena);
     }
 
-    /* Si hubo intersección, calculamos la iluminación. */
-    return ComputeLighting(impacto, escena);
+    return escena.getFondo();
 }
 
+std::vector<Color> Renderer::renderizar(int numTrabajadores) const {
+    const int ancho = escena.getImagen().getAncho();
+    const int alto  = escena.getImagen().getAlto();
 
-/**
- * Renderiza la escena de manera secuencial.
- */
-std::vector<Color> Renderer::renderizar() const {
+    std::vector<Color> framebuffer(static_cast<size_t>(ancho) * alto);
 
-    int ancho = escena.getImagen().getAncho();
-    int alto = escena.getImagen().getAlto();
-
-    /* Reservamos espacio para todos los píxeles. */
-    std::vector<Color> imagen(ancho * alto);
-
-    /* Recorremos las filas. */
-    for (int j = 0; j < alto; j++) {
-
-        /* Recorremos las columnas. */
-        for (int i = 0; i < ancho; i++) {
-
-            /* Coordenadas normalizadas del centro del píxel. */
-            double u = (i + 0.5) / ancho;
-            double v = (j + 0.5) / alto;
-
-            /* Generamos el rayo correspondiente. */
-            Rayo rayo = camara.generarRayo(u, v);
-
-            /* Calculamos y almacenamos su color. */
-            imagen[j * ancho + i] = calcularColor(rayo);
-        }
+    unsigned int hilosAUsar = 1;
+    if (numTrabajadores > 0) {
+        hilosAUsar = static_cast<unsigned int>(numTrabajadores);
+    } else {
+        unsigned int hw = std::thread::hardware_concurrency();
+        hilosAUsar = (hw > 0) ? hw : 1;
     }
 
-    return imagen;
+    // No tiene sentido crear más hilos que filas en la imagen
+    hilosAUsar = std::min(hilosAUsar, static_cast<unsigned int>(alto));
+
+    auto renderizarRangoFilas = [&](int filaInicio, int filaFin) {
+        for (int y = filaInicio; y < filaFin; ++y) {
+            double v = (static_cast<double>(y) + 0.5) / static_cast<double>(alto);
+
+            for (int x = 0; x < ancho; ++x) {
+                double u = (static_cast<double>(x) + 0.5) / static_cast<double>(ancho);
+
+                Rayo rayo = camara.generarRayo(u, v);
+                framebuffer[static_cast<size_t>(y) * ancho + x] = calcularColor(rayo);
+            }
+        }
+    };
+
+    // Ejecución estrictamente secuencial cuando --trabajadores 1
+    if (hilosAUsar == 1) {
+        renderizarRangoFilas(0, alto);
+        return framebuffer;
+    }
+
+    std::vector<std::thread> hilos;
+    hilos.reserve(hilosAUsar);
+
+    int filasPorHilo = alto / static_cast<int>(hilosAUsar);
+    int filaActual = 0;
+
+    for (unsigned int i = 0; i < hilosAUsar; ++i) {
+        int filaFin = (i == hilosAUsar - 1) ? alto : (filaActual + filasPorHilo);
+        hilos.emplace_back(renderizarRangoFilas, filaActual, filaFin);
+        filaActual = filaFin;
+    }
+
+    for (auto& hilo : hilos) {
+        hilo.join();
+    }
+
+    return framebuffer;
 }

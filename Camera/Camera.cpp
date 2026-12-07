@@ -89,7 +89,7 @@ Rayo Camera::generarRayo(double u, double v) const {
     /* Calculamos la dirección del rayo. */
     Vector direccion = forward
         .sumaVectores(right.multEscalar(x))
-        .sumaVectores(up.multEscalar(y));
+        .sumaVectores(up.multEscalar(y)).normalizacion();
 
     /* Construimos y devolvemos el rayo correspondiente. */
     return Rayo(posicion, direccion);

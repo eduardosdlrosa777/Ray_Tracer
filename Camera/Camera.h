@@ -1,11 +1,10 @@
-
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "Vector.h"
-#include "Rayo.h"
-#include "CameraConfig.hpp"
-#include "ImageConfig.hpp"
+#include "Camera.h"
+#include "../SceneAndReedingJson/Scene.hpp"
+#include "../lighting/Color.h"
+#include "../Vector_Rays/Rayo.h"
 
 /**
  * Representa una cámara de perspectiva que genera
