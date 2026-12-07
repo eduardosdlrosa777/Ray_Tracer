@@ -1,6 +1,6 @@
 # Proyecto Final: Ray Tracer en C++17
 
-**Materia:** Modelado y Programación (2027-1) — Facultad de Ciencias, UNAM  
+**Materia:** Modelado y Programación 
 **Profesora:** Karla Adriana Esquivel Guzmán  
 **Ayudantes:** Ossiel Aguilar Espindola, Enoc Pineda Aguirre  
 
@@ -34,10 +34,39 @@ Desde la carpeta raíz del repositorio, ejecutar:
 
 ```bash
 g++ -std=c++17 -O2 -pthread main.cpp src/Vector_Rays/Vector.cpp src/Vector_Rays/Rayo.cpp src/geometry/Sphere.cpp src/geometry/Plane.cpp src/lighting/Lighting.cpp src/lighting/Color.cpp src/lighting/Shadow.cpp src/SceneAndReedingJson/CameraConfig.cpp src/SceneAndReedingJson/ImageConfig.cpp src/SceneAndReedingJson/Scene.cpp src/SceneAndReedingJson/SceneLoader.cpp src/Camera/Camera.cpp src/Camera/Renderer.cpp src/Camera/ImageWriter.cpp -o raytracer.exe
+```
 
-# Reporte de Rendimiento — Ray Tracer
+### 2. Ejecutar el Programa
+Desde la carpeta raíz del repositorio, ejecutar:
 
-## 1. Configuración de la Prueba
+```bash
+./raytracer.exe <escena.json> <salida.ppm> --trabajadores <N>
+```
+
+En nuestro caso, con nuestras escenas de ejemplo:
+
+```bash
+./raytracer.exe json/escena.json json/render_1.ppm --trabajadores 4
+./raytracer.exe json/escena_benchmark.json json/render_benchmark.ppm --trabajadores 4
+./raytracer.exe json/escena_caja.json json/render_caja.ppm --trabajadores 4
+```
+
+### 3. Compilar y Ejecutar Pruebas Unitarias
+Desde la carpeta raíz del repositorio, compilar y ejecutar las pruebas en `test/`:
+
+```bash
+g++ -std=c++17 -O2 -pthread test/*.cpp src/Vector_Rays/Vector.cpp src/Vector_Rays/Rayo.cpp src/geometry/Sphere.cpp src/geometry/Plane.cpp src/lighting/Lighting.cpp src/lighting/Color.cpp src/lighting/Shadow.cpp src/SceneAndReedingJson/CameraConfig.cpp src/SceneAndReedingJson/ImageConfig.cpp src/SceneAndReedingJson/Scene.cpp src/SceneAndReedingJson/SceneLoader.cpp -o tests.exe
+./tests.exe
+```
+
+## Extras Implementados
+* Se implementaron en su totalidad los requerimientos base especificados (sin extras adicionales).
+
+---
+
+## Reporte de Rendimiento — Ray Tracer
+
+### 1. Configuración de la Prueba
 * **Escena evaluada:** `json/escena_benchmark.json` (7 objetos: 6 esferas de distintos radios/colores y 1 plano infinito; iluminada por 2 fuentes de luz puntuales).
 * **Resolución de salida:** $400 \times 225$ píxeles ($90{,}000$ rayos primarios).
 * **Compilación y paralelismo:** Compilado con `g++ -std=c++17 -O2 -pthread`, utilizando `std::thread` para repartir el cálculo por bloques horizontales de filas entre $N$ trabajadores (con $N = 1$ la ejecución es estrictamente secuencial).
@@ -45,7 +74,7 @@ g++ -std=c++17 -O2 -pthread main.cpp src/Vector_Rays/Vector.cpp src/Vector_Rays/
 
 ---
 
-## 2. Resultados y Speedup Obtenido
+### 2. Resultados y Speedup Obtenido
 
 A partir de los promedios de las 3 corridas por configuración, se calculó la aceleración (*speedup*) mediante la relación $S(N) = \frac{T(1)}{T(N)}$:
 
@@ -58,7 +87,7 @@ A partir de los promedios de las 3 corridas por configuración, se calculó la a
 
 ---
 
-## 3. Análisis con la Ley de Amdahl
+### 3. Análisis con la Ley de Amdahl
 
 De acuerdo con la **Ley de Amdahl**, el *speedup* máximo teórico de un programa al repartirse entre $N$ trabajadores está acotado por su fracción estrictamente secuencial ($1 - P$), donde $P$ es la proporción del tiempo de ejecución que puede paralelizarse:
 
