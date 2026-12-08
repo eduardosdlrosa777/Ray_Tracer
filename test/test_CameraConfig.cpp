@@ -16,9 +16,9 @@ TEST(CameraConfigTest, ConstructorValoresValidos) {
     EXPECT_EQ(camara.getPosicion().muestraY(), 1);
     EXPECT_EQ(camara.getPosicion().muestraZ(), 3);
 
-    EXPECT_EQ(camara.getMiraA().muestraX(), 0);
-    EXPECT_EQ(camara.getMiraA().muestraY(), 0);
-    EXPECT_EQ(camara.getMiraA().muestraZ(), -3);
+    EXPECT_EQ(camara.getMira_a().muestraX(), 0);
+    EXPECT_EQ(camara.getMira_a().muestraY(), 0);
+    EXPECT_EQ(camara.getMira_a().muestraZ(), -3);
 }
 
 TEST(CameraConfigTest, ModificarFov) {
@@ -53,11 +53,11 @@ TEST(CameraConfigTest, ModificarMiraA) {
     scn::CameraConfig camara(posicion, mira_a, 60);
 
     Vector nuevaMira(1, 2, -5);
-    camara.setMiraA(nuevaMira);
+    camara.setMira_a(nuevaMira);
 
-    EXPECT_EQ(camara.getMiraA().muestraX(), 1);
-    EXPECT_EQ(camara.getMiraA().muestraY(), 2);
-    EXPECT_EQ(camara.getMiraA().muestraZ(), -5);
+    EXPECT_EQ(camara.getMira_a().muestraX(), 1);
+    EXPECT_EQ(camara.getMira_a().muestraY(), 2);
+    EXPECT_EQ(camara.getMira_a().muestraZ(), -5);
 }
 
 TEST(CameraConfigTest, FovInvalido) {
