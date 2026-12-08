@@ -2,6 +2,13 @@
 #include "../src/SceneAndReedingJson/ImageConfig.hpp"
 #include <stdexcept>
 
+/*
+Archivo que se encarga de realizar las pruebas de cada método del
+objeto ImageConfig
+@autor Salvalovers
+@since November 2026
+*/
+
 
 TEST(ImageConfigTest, ConstructorValoresValidos) {
     scn::ImageConfig imagen(400, 225);

@@ -5,6 +5,12 @@
 #include <string>
 #include <stdexcept>
 
+/*
+Archivo que se encarga de realizar las pruebas de cada método del
+objeto SceneLoader
+@autor Salvalovers
+@since November 2026
+*/
 
 TEST(SceneLoaderTest,CreacionDeEscena) {
     scn::SceneLoader loader;

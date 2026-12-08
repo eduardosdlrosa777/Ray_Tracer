@@ -4,6 +4,14 @@
 #include "../src/Vector_Rays/Vector.h"
 #include <stdexcept>
 
+/*
+Archivo que se encarga de realizar las pruebas de cada método del
+objeto CameraConfig
+@autor Salvalovers
+@since November 2026
+*/
+
+
 TEST(CameraConfigTest, ConstructorValoresValidos) {
     Vector posicion(0, 1, 3);
     Vector mira_a(0, 0, -3);
